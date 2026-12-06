@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"com.mrivanplays.annotationconfig.toml","l":"TomlConfig"},{"p":"com.mrivanplays.annotationconfig.toml","l":"TomlValueWriter"}];updateSearchResults();

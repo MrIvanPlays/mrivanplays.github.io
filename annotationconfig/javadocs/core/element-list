@@ -1,0 +1,13 @@
+com.mrivanplays.annotationconfig.core
+com.mrivanplays.annotationconfig.core.annotations
+com.mrivanplays.annotationconfig.core.annotations.comment
+com.mrivanplays.annotationconfig.core.annotations.custom
+com.mrivanplays.annotationconfig.core.annotations.type
+com.mrivanplays.annotationconfig.core.internal
+com.mrivanplays.annotationconfig.core.resolver
+com.mrivanplays.annotationconfig.core.resolver.key
+com.mrivanplays.annotationconfig.core.resolver.settings
+com.mrivanplays.annotationconfig.core.resolver.versioning
+com.mrivanplays.annotationconfig.core.serialization
+com.mrivanplays.annotationconfig.core.serialization.helpers
+com.mrivanplays.annotationconfig.core.utils

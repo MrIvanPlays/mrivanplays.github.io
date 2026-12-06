@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Install AnnotationConfig and load your first Java configuration file.">
+  <title>AnnotationConfig Documentation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #111312;
+      --surface: #181c19;
+      --line: #333a34;
+      --text: #f0f3ec;
+      --muted: #adb8ad;
+      --accent: #c9fc8b;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .23em; }
+    a:hover { color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    header, footer { border-bottom: 1px solid var(--line); }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.1rem; }
+    .brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 650; color: var(--text); text-decoration: none; }
+    .mark { display: grid; place-items: center; width: 2.2rem; aspect-ratio: 1; border-radius: .5rem; background: var(--accent); color: var(--canvas); font: bold .8rem var(--mono); }
+    .links { display: flex; gap: 1.25rem; }
+    .links a, aside a { color: var(--muted); text-decoration: none; }
+    .links a:hover, aside a:hover { color: var(--accent); }
+    .layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+    aside { padding-block: 3.5rem; border-right: 1px solid var(--line); }
+    aside nav { position: sticky; top: 2rem; display: grid; gap: .55rem; }
+    aside a { width: fit-content; }
+    main { padding-block: clamp(2.5rem, 7vw, 5rem); min-width: 0; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { font-size: clamp(2rem, 7vw, 5rem); letter-spacing: -.075em; line-height: 1; overflow-wrap: anywhere; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.04em; line-height: 1.14; }
+    h3 { font-size: 1rem; }
+    p { margin-top: .75rem; color: var(--muted); }
+    .intro { font-size: 1.2rem; max-width: 47ch; margin-top: 1rem; }
+    .version { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; color: var(--accent); font: .875rem var(--mono); margin-top: 1rem; }
+    section { border-top: 1px solid var(--line); margin-top: 2.4rem; padding-top: 2rem; scroll-margin-top: 1rem; }
+    figure { margin-top: 1rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; background: var(--surface); }
+    figcaption { padding: .65rem 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font: .875rem/1.4 var(--mono); }
+    pre { margin: 0; padding: 1rem; overflow: auto; font: .875rem/1.65 var(--mono); }
+    pre code { font: inherit; }
+    code { font-family: var(--mono); }
+    .syntax-keyword { color: #d7b5ff; }
+    .syntax-string { color: var(--accent); }
+    .syntax-number { color: #ffcf95; }
+    .syntax-name { color: #a1ddff; }
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .65rem .75rem; border-bottom: 1px solid var(--line); }
+    th { background: var(--surface); }
+    td code { font-size: .875rem; }
+    footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: .875rem; }
+    @media (max-width: 740px) {
+      .layout { display: block; }
+      aside { padding-block: 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+      aside nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">IP</span>Ivan Pekov</a>
+      <nav class="links" aria-label="Project links">
+        <a href="https://github.com/MrIvanPlays/AnnotationConfig">GitHub</a>
+        <a href="https://central.sonatype.com/artifact/com.mrivanplays/annotationconfig-yaml/3.1.1">Maven Central</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside>
+      <nav aria-label="On this page">
+        <a href="#installation">Installation</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="#formats">Supported formats</a>
+        <a href="#migrations">Migrations</a>
+      </nav>
+    </aside>
+    <main>
+      <h1>AnnotationConfig</h1>
+      <p class="intro">Load configuration files into Java objects and use field defaults to create the file on first run.</p>
+      <div class="version"><span>Version 3.1.1</span><span>Java 25+</span></div>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>These dependencies use the YAML module. See <a href="#formats">supported formats</a> for the other artifact names.</p>
+        <figure>
+          <figcaption>Maven</figcaption>
+          <pre><code><span class="syntax-name">&lt;dependency&gt;</span>
+  <span class="syntax-name">&lt;groupId&gt;</span>com.mrivanplays<span class="syntax-name">&lt;/groupId&gt;</span>
+  <span class="syntax-name">&lt;artifactId&gt;</span>annotationconfig-yaml<span class="syntax-name">&lt;/artifactId&gt;</span>
+  <span class="syntax-name">&lt;version&gt;</span><span class="syntax-number">3.1.1</span><span class="syntax-name">&lt;/version&gt;</span>
+<span class="syntax-name">&lt;/dependency&gt;</span></code></pre>
+        </figure>
+        <figure>
+          <figcaption>Gradle Kotlin DSL</figcaption>
+          <pre><code><span class="syntax-name">repositories</span> {
+    <span class="syntax-name">mavenCentral</span>()
+}
+
+<span class="syntax-name">dependencies</span> {
+    <span class="syntax-name">implementation</span>(<span class="syntax-string">"com.mrivanplays:annotationconfig-yaml:3.1.1"</span>)
+}</code></pre>
+        </figure>
+      </section>
+
+      <section id="quick-start">
+        <h2>Quick start</h2>
+        <p>Give each option a default value and keep the fields mutable so AnnotationConfig can populate them when it loads the file.</p>
+        <figure>
+          <figcaption>ServerConfig.java</figcaption>
+          <pre><code><span class="syntax-keyword">import</span> com.mrivanplays.annotationconfig.yaml.<span class="syntax-name">YamlConfig</span>;
+<span class="syntax-keyword">import</span> java.io.<span class="syntax-name">File</span>;
+
+<span class="syntax-keyword">public</span> <span class="syntax-keyword">class</span> <span class="syntax-name">ServerConfig</span> {
+  <span class="syntax-keyword">private</span> <span class="syntax-keyword">int</span> port = <span class="syntax-number">25565</span>;
+
+  <span class="syntax-keyword">public</span> <span class="syntax-keyword">static</span> <span class="syntax-name">ServerConfig</span> load(<span class="syntax-name">File</span> file) {
+    <span class="syntax-name">ServerConfig</span> config = <span class="syntax-keyword">new</span> <span class="syntax-name">ServerConfig</span>();
+    <span class="syntax-name">YamlConfig</span>.getConfigResolver().loadOrDump(config, file);
+    <span class="syntax-keyword">return</span> config;
+  }
+}</code></pre>
+        </figure>
+        <p>Call <code>ServerConfig.load(new File("server.yaml"))</code>. If the file exists, the resolver reads it into the object. On the first run, it writes the defaults to the file.</p>
+        <figure>
+          <figcaption>server.yaml</figcaption>
+          <pre><code><span class="syntax-name">port</span>: <span class="syntax-number">25565</span></code></pre>
+        </figure>
+      </section>
+
+      <section id="formats">
+        <h2>Supported formats</h2>
+        <p>All modules use the Maven group <code>com.mrivanplays</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Format</th><th scope="col">Artifact</th><th scope="col">Resolver</th></tr></thead>
+            <tbody>
+              <tr><td>YAML</td><td><code>annotationconfig-yaml</code></td><td><code>YamlConfig.getConfigResolver()</code></td></tr>
+              <tr><td>TOML</td><td><code>annotationconfig-toml</code></td><td><code>TomlConfig.getConfigResolver()</code></td></tr>
+              <tr><td>JSON</td><td><code>annotationconfig-json</code></td><td><code>JsonConfig.getConfigResolver()</code></td></tr>
+              <tr><td>JSON5</td><td><code>annotationconfig-json</code></td><td><code>JsonConfig.getJson5ConfigResolver()</code></td></tr>
+              <tr><td>Properties</td><td><code>annotationconfig-core</code></td><td><code>PropertyConfig.getConfigResolver()</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="migrations">
+        <h2>Migrations</h2>
+        <p>For a versioned config, register migration strategies before the first load. For example, a migration from version 1 to 2 can move <code>port</code> into <code>network.port</code>, preserving the value already in the file.</p>
+        <p><a href="https://github.com/MrIvanPlays/AnnotationConfig/blob/HEAD/examples/src/main/java/com/mrivanplays/annotationconfig/examples/ExampleMigrateConfig.java">View the migration example</a></p>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="wrap bar">
+      <span>(C) Copyright Ivan Pekov 2026. All rights reserved.</span>
+      <a href="https://github.com/MrIvanPlays/AnnotationConfig/tree/HEAD/examples">More examples on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
